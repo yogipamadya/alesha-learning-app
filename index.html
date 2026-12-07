@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alesha's Learning Fun! 🌟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #f8e8ff;
+  --bg2: #e0f7fa;
+  --primary: #ff6b9d;
+  --secondary: #4ecdc4;
+  --accent: #ffe66d;
+  --text: #4a3f6b;
+  --card: rgba(255,255,255,0.92);
+  --shadow: 0 8px 25px rgba(74,63,107,0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', 'Fredoka', sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  min-height: 100vh;
+  color: var(--text);
+  overflow-x: hidden;
+}
+.header {
+  text-align: center;
+  padding: 20px 10px 10px;
+  background: linear-gradient(90deg, #ff9a9e, #fecfef, #a1c4fd);
+  border-radius: 0 0 30px 30px;
+  box-shadow: var(--shadow);
+}
+.header h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+.header p { color: white; font-size: 1.1rem; margin-top: 4px; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px 15px 40px; }
+.screen { display: none; animation: fadeIn 0.4s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.days-grid, .activities-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+}
+.days-grid { grid-template-columns: 1fr 1fr; }
+.activities-grid { grid-template-columns: 1fr; }
+@media (min-width: 600px) {
+  .activities-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 4px solid transparent;
+}
+.card:hover, .card:active { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(74,63,107,0.22); }
+.card .emoji { font-size: 3.5rem; margin-bottom: 8px; display: block; }
+.card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; margin-bottom: 6px; }
+.card p { font-size: 0.95rem; opacity: 0.85; }
+
+.back-btn, .btn {
+  background: linear-gradient(135deg, var(--primary), #ff8fab);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(255,107,157,0.35);
+  margin: 10px 5px;
+  transition: transform 0.15s;
+}
+.btn:active, .back-btn:active { transform: scale(0.96); }
+.btn.secondary { background: linear-gradient(135deg, var(--secondary), #6ee7e0); box-shadow: 0 6px 15px rgba(78,205,196,0.35); }
+.btn.yellow { background: linear-gradient(135deg, #ffd93d, #ffb347); color: #4a3f6b; box-shadow: 0 6px 15px rgba(255,217,61,0.4); }
+
+/* Numbers */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+@media (max-width: 500px) { .numbers-grid { grid-template-columns: repeat(4, 1fr); } }
+.num-btn {
+  aspect-ratio: 1;
+  background: white;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.num-btn:active { transform: scale(0.92); background: var(--accent); }
+.count-area {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px 0;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.objects { font-size: 2.5rem; margin: 10px 0; letter-spacing: 8px; }
+
+/* Mirror Play */
+.mirror-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.half-box {
+  width: 140px;
+  height: 180px;
+  background: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  box-shadow: var(--shadow);
+  border: 4px dashed #ddd;
+  position: relative;
+  overflow: hidden;
+}
+.mirror-line { width: 4px; height: 160px; background: linear-gradient(#ff6b9d, #4ecdc4); border-radius: 2px; }
+.options { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
+.opt { width: 80px; height: 80px; background: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; cursor: pointer; box-shadow: var(--shadow); border: 3px solid transparent; }
+.opt:hover { border-color: var(--secondary); }
+.correct { animation: pop 0.4s ease; border-color: #4ecdc4 !important; background: #e0fff9; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* Sink or Float */
+.water-tank {
+  width: 100%;
+  max-width: 420px;
+  height: 220px;
+  margin: 20px auto;
+  background: linear-gradient(#87ceeb, #1e90ff);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.15), var(--shadow);
+  border: 6px solid #5dade2;
+}
+.water-surface {
+  position: absolute;
+  top: 40px;
+  left: 0; right: 0;
+  height: 8px;
+  background: rgba(255,255,255,0.5);
+  animation: wave 2s infinite linear;
+}
+@keyframes wave { 0% { transform: translateX(-10px); } 100% { transform: translateX(10px); } }
+.obj-tray { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+.obj {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  cursor: grab;
+  box-shadow: var(--shadow);
+  user-select: none;
+}
+.obj.dragging { opacity: 0.7; transform: scale(1.1); }
+.feedback { text-align: center; font-size: 1.3rem; font-weight: 700; min-height: 2em; margin: 10px 0; color: var(--primary); }
+
+/* Gymnastics */
+.pose-area {
+  background: white;
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  margin: 15px 0;
+  box-shadow: var(--shadow);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.pose-emoji { font-size: 6rem; transition: transform 0.3s; }
+.pose-name { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; margin-top: 10px; }
+
+/* Paper Boat */
+.steps {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: var(--shadow);
+}
+.step { display: none; text-align: center; }
+.step.active { display: block; }
+.step-emoji { font-size: 5rem; margin: 10px 0; }
+.step-num { background: var(--accent); color: #4a3f6b; border-radius: 50%; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 8px; }
+
+.stars { position: fixed; pointer-events: none; font-size: 1.5rem; animation: floatUp 1.2s ease-out forwards; }
+@keyframes floatUp { to { transform: translateY(-100px); opacity: 0; } }
+.progress { text-align: center; margin: 8px 0; font-size: 0.95rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🌟 Alesha's Learning Fun! 🌟</h1>
+  <p>Play & Learn with Mama & Papa</p>
+</div>
+
+<div class="container">
+  <!-- HOME -->
+  <div id="home" class="screen active">
+    <div class="days-grid">
+      <div class="card" onclick="showScreen('day1')">
+        <span class="emoji">🌈</span>
+        <h2>Day 1</h2>
+        <p>Numbers • Mirror • Sink or Float</p>
+      </div>
+      <div class="card" onclick="showScreen('day2')">
+        <span class="emoji">🤸</span>
+        <h2>Day 2</h2>
+        <p>Gymnastics • Paper Boat • Numbers</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 1 MENU -->
+  <div id="day1" class="screen">
+    <button class="back-btn" onclick="showScreen('home')">← Home</button>
+    <h2 style="text-align:center; font-family:Fredoka; margin:10px 0 5px;">Day 1 Adventures</h2>
+    <div class="activities-grid">
+      <div class="card" onclick="startNumbers()">
+        <span class="emoji">🔢</span>
+        <h2>Review Numbers</h2>
+        <p>Tap & count 1 to 10</p>
+      </div>
+      <div class="card" onclick="startMirror()">
+        <span class="emoji">🪞</span>
+        <h2>Mirror Play</h2>
+        <p>Make it symmetrical!</p>
+      </div>
+      <div class="card" onclick="startSinkFloat()">
+        <span class="emoji">💧</span>
+        <h2>Sink or Float</h2>
+        <p>What happens in water?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 MENU -->
+  <div id="day2" class="screen">
+    <button class="back-btn" onclick="showScreen('home')">← Home</button>
+    <h2 style="text-align:center; font-family:Fredoka; margin:10px 0 5px;">Day 2 Adventures</h2>
+    <div class="activities-grid">
+      <div class="card" onclick="startGym()">
+        <span class="emoji">🤸</span>
+        <h2>Gymnastics</h2>
+        <p>Fun poses & balance!</p>
+      </div>
+      <div class="card" onclick="startBoat()">
+        <span class="emoji">⛵</span>
+        <h2>Paper Boat Craft</h2>
+        <p>Fold your own boat</p>
+      </div>
+      <div class="card" onclick="startNumbersReview()">
+        <span class="emoji">🔟</span>
+        <h2>Numbers 1-10</h2>
+        <p>Quick review & quiz</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUMBERS ACTIVITY -->
+  <div id="numbers" class="screen">
+    <button class="back-btn" onclick="showScreen(currentDay)">← Back</button>
+    <h2 style="text-align:center; font-family:Fredoka;">Tap the Numbers! 🔢</h2>
+    <div class="numbers-grid" id="numGrid"></div>
+    <div class="count-area">
+      <p>How many apples? 🍎</p>
+      <div class="objects" id="countObjects"></div>
+      <div id="countBtns"></div>
+    </div>
+    <div class="progress" id="numProgress">Tap any number to hear it!</div>
+  </div>
+
+  <!-- MIRROR -->
+  <div id="mirror" class="screen">
+    <button class="back-btn" onclick="showScreen('day1')">← Back</button>
+    <h2 style="text-align:center; font-family:Fredoka;">Mirror Play 🪞</h2>
+    <p style="text-align:center; margin-bottom:10px;">Make the other side match!</p>
+    <div class="mirror-area">
+      <div class="half-box" id="leftHalf">🦋</div>
+      <div class="mirror-line"></div>
+      <div class="half-box" id="rightHalf">?</div>
+    </div>
+    <div class="options" id="mirrorOptions"></div>
+    <div class="feedback" id="mirrorFeedback"></div>
+  </div>
+
+  <!-- SINK OR FLOAT -->
+  <div id="sinkfloat" class="screen">
+    <button class="back-btn" onclick="showScreen('day1')">← Back</button>
+    <h2 style="text-align:center; font-family:Fredoka;">Sink or Float? 💧</h2>
+    <div class="water-tank" id="tank">
+      <div class="water-surface"></div>
+    </div>
+    <div class="obj-tray" id="objTray"></div>
+    <div class="feedback" id="sfFeedback">Drag an object into the water!</div>
+  </div>
+
+  <!-- GYMNASTICS -->
+  <div id="gym" class="screen">
+    <button class="back-btn" onclick="showScreen('day2')">← Back</button>
+    <h2 style="text-align:center; font-family:Fredoka;">Gymnastics Time! 🤸</h2>
+    <div class="pose-area">
+      <div class="pose-emoji" id="poseEmoji">🤸</div>
+      <div class="pose-name" id="poseName">Ready?</div>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn" onclick="nextPose()">Next Pose!</button>
+      <button class="btn secondary" onclick="speak('Great job balancing!')">Cheer!</button>
+    </div>
+    <div class="feedback" id="gymFeedback"></div>
+  </div>
+
+  <!-- PAPER BOAT -->
+  <div id="boat" class="screen">
+    <button class="back-btn" onclick="showScreen('day2')">← Back</button>
+    <h2 style="text-align:center; font-family:Fredoka;">Make a Paper Boat ⛵</h2>
+    <div class="steps" id="boatSteps"></div>
+    <div style="text-align:center;">
+      <button class="btn yellow" onclick="prevStep()">← Prev</button>
+      <button class="btn" onclick="nextStep()">Next →</button>
+    </div>
+    <div class="feedback" id="boatFeedback">Follow the steps with real paper!</div>
+  </div>
+</div>
+
+<script>
+const speech = window.speechSynthesis;
+function speak(text) {
+  if (!speech) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.9;
+  u.pitch = 1.2;
+  speech.cancel();
+  speech.speak(u);
+}
+
+let currentDay = 'day1';
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'day1' || id === 'day2') currentDay = id;
+}
+
+function celebrate() {
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'stars';
+      s.textContent = ['⭐','✨','🌟','💫'][Math.floor(Math.random()*4)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = '70vh';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }, i * 80);
+  }
+}
+
+// ===== NUMBERS =====
+function startNumbers() {
+  showScreen('numbers');
+  const grid = document.getElementById('numGrid');
+  grid.innerHTML = '';
+  const words = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+  for (let i = 1; i <= 10; i++) {
+    const b = document.createElement('button');
+    b.className = 'num-btn';
+    b.textContent = i;
+    b.onclick = () => {
+      speak(words[i-1]);
+      b.style.background = '#ffe66d';
+      setTimeout(() => b.style.background = 'white', 300);
+    };
+    grid.appendChild(b);
+  }
+  setupCount();
+}
+function startNumbersReview() {
+  startNumbers();
+  currentDay = 'day2';
+}
+function setupCount() {
+  const n = Math.floor(Math.random() * 6) + 1;
+  document.getElementById('countObjects').textContent = '🍎'.repeat(n);
+  const btns = document.getElementById('countBtns');
+  btns.innerHTML = '';
+  const options = [n, n+1, Math.max(1, n-1)].sort(() => Math.random()-0.5);
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'btn secondary';
+    b.style.margin = '6px';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (opt === n) {
+        speak('Correct! Great counting!');
+        celebrate();
+        document.getElementById('numProgress').textContent = 'Awesome! 🎉';
+        setTimeout(setupCount, 1500);
+      } else {
+        speak('Try again!');
+        document.getElementById('numProgress').textContent = 'Try again 😊';
+      }
+    };
+    btns.appendChild(b);
+  });
+}
+
+// ===== MIRROR =====
+const mirrorPairs = [
+  { left: '🦋', right: '🦋', options: ['🦋','🐟','🐱'] },
+  { left: '😊', right: '😊', options: ['😊','😎','😜'] },
+  { left: '⭐', right: '⭐', options: ['⭐','❤️','🔵'] },
+  { left: '🏠', right: '🏠', options: ['🏠','🚗','🌳'] },
+  { left: '🌸', right: '🌸', options: ['🌸','🍃','☀️'] },
+];
+let mIdx = 0;
+function startMirror() {
+  showScreen('mirror');
+  mIdx = 0;
+  loadMirror();
+}
+function loadMirror() {
+  const p = mirrorPairs[mIdx % mirrorPairs.length];
+  document.getElementById('leftHalf').textContent = p.left;
+  document.getElementById('rightHalf').textContent = '?';
+  document.getElementById('mirrorFeedback').textContent = '';
+  const opts = document.getElementById('mirrorOptions');
+  opts.innerHTML = '';
+  p.options.forEach(o => {
+    const d = document.createElement('div');
+    d.className = 'opt';
+    d.textContent = o;
+    d.onclick = () => {
+      if (o === p.right) {
+        document.getElementById('rightHalf').textContent = o;
+        document.getElementById('rightHalf').classList.add('correct');
+        document.getElementById('mirrorFeedback').textContent = 'Perfect match! ✨';
+        speak('Yes! It matches!');
+        celebrate();
+        setTimeout(() => {
+          mIdx++;
+          loadMirror();
+        }, 1400);
+      } else {
+        document.getElementById('mirrorFeedback').textContent = 'Not quite, try another!';
+        speak('Try again');
+      }
+    };
+    opts.appendChild(d);
+  });
+}
+
+// ===== SINK OR FLOAT =====
+const objects = [
+  { emoji: '🪨', name: 'rock', sinks: true },
+  { emoji: '🍃', name: 'leaf', sinks: false },
+  { emoji: '⚽', name: 'ball', sinks: false },
+  { emoji: '🪵', name: 'wood', sinks: false },
+  { emoji: '🔑', name: 'key', sinks: true },
+  { emoji: '⛵', name: 'boat', sinks: false },
+  { emoji: '🍎', name: 'apple', sinks: true },
+];
+function startSinkFloat() {
+  showScreen('sinkfloat');
+  const tray = document.getElementById('objTray');
+  tray.innerHTML = '';
+  objects.forEach(obj => {
+    const el = document.createElement('div');
+    el.className = 'obj';
+    el.textContent = obj.emoji;
+    el.draggable = true;
+    el.dataset.sinks = obj.sinks;
+    el.dataset.name = obj.name;
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text', JSON.stringify({emoji: obj.emoji, sinks: obj.sinks, name: obj.name}));
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    el.addEventListener('click', () => dropObject(obj));
+    tray.appendChild(el);
+  });
+  const tank = document.getElementById('tank');
+  tank.ondragover = e => e.preventDefault();
+  tank.ondrop = e => {
+    e.preventDefault();
+    const data = JSON.parse(e.dataTransfer.getData('text'));
+    dropObject(data);
+  };
+}
+function dropObject(obj) {
+  const tank = document.getElementById('tank');
+  const floatEl = document.createElement('div');
+  floatEl.style.position = 'absolute';
+  floatEl.style.fontSize = '2.5rem';
+  floatEl.style.left = '50%';
+  floatEl.style.transform = 'translateX(-50%)';
+  floatEl.textContent = obj.emoji;
+  if (obj.sinks) {
+    floatEl.style.bottom = '10px';
+    floatEl.style.transition = 'bottom 0.8s ease-in';
+    setTimeout(() => floatEl.style.bottom = '5px', 50);
+    document.getElementById('sfFeedback').textContent = `${obj.name} sinks! ⬇️`;
+    speak(obj.name + ' sinks');
+  } else {
+    floatEl.style.top = '50px';
+    floatEl.style.transition = 'top 0.6s';
+    document.getElementById('sfFeedback').textContent = `${obj.name} floats! ⬆️`;
+    speak(obj.name + ' floats');
+  }
+  tank.appendChild(floatEl);
+  celebrate();
+  setTimeout(() => floatEl.remove(), 2500);
+}
+
+// ===== GYMNASTICS =====
+const poses = [
+  { emoji: '🤸', name: 'Cartwheel!' },
+  { emoji: '🧘', name: 'Balance pose' },
+  { emoji: '🏃', name: 'Run in place' },
+  { emoji: '🧍', name: 'Stand tall' },
+  { emoji: '🦵', name: 'One leg balance' },
+  { emoji: '🫶', name: 'Arms up high' },
+  { emoji: '🤸‍♀️', name: 'Jump & spin' },
+];
+let poseIdx = 0;
+function startGym() {
+  showScreen('gym');
+  poseIdx = 0;
+  showPose();
+}
+function showPose() {
+  const p = poses[poseIdx % poses.length];
+  document.getElementById('poseEmoji').textContent = p.emoji;
+  document.getElementById('poseName').textContent = p.name;
+  document.getElementById('gymFeedback').textContent = 'Copy the pose!';
+  speak(p.name);
+}
+function nextPose() {
+  poseIdx++;
+  showPose();
+  celebrate();
+}
+
+// ===== PAPER BOAT =====
+const boatSteps = [
+  { emoji: '📄', text: 'Start with a square paper' },
+  { emoji: '📐', text: 'Fold it in half' },
+  { emoji: '🔺', text: 'Fold the top corners down' },
+  { emoji: '🔽', text: 'Fold the bottom edges up' },
+  { emoji: '🔄', text: 'Open it and flatten into a diamond' },
+  { emoji: '⛵', text: 'Pull the sides apart — you have a boat!' },
+];
+let stepIdx = 0;
+function startBoat() {
+  showScreen('boat');
+  stepIdx = 0;
+  renderSteps();
+}
+function renderSteps() {
+  const container = document.getElementById('boatSteps');
+  container.innerHTML = '';
+  boatSteps.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'step' + (i === stepIdx ? ' active' : '');
+    div.innerHTML = `<div class="step-num">${i+1}</div><div class="step-emoji">${s.emoji}</div><p style="font-size:1.2rem; font-weight:600;">${s.text}</p>`;
+    container.appendChild(div);
+  });
+  document.getElementById('boatFeedback').textContent = `Step ${stepIdx+1} of ${boatSteps.length}`;
+}
+function nextStep() {
+  if (stepIdx < boatSteps.length - 1) {
+    stepIdx++;
+    renderSteps();
+    speak(boatSteps[stepIdx].text);
+  } else {
+    document.getElementById('boatFeedback').textContent = 'Your boat is ready! 🎉 Float it in water!';
+    speak('Great job! Your paper boat is finished!');
+    celebrate();
+  }
+}
+function prevStep() {
+  if (stepIdx > 0) {
+    stepIdx--;
+    renderSteps();
+  }
+}
+
+// Welcome voice
+window.addEventListener('load', () => {
+  setTimeout(() => speak('Welcome Alesha! Ready to play and learn?'), 600);
+});
+</script>
+</body>
+</html>
